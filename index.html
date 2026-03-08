@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bhavya's Interactive Portfolio Journey</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+
+
+        body {
+
+            font-family: 'Rajdhani', sans-serif;
+
+            overflow: hidden;
+
+            position: relative;
+
+            height: 100vh;
+
+            background: #000;
+
+        }
+
+
+
+        /* Full Screen Video Background */
+
+        #bg-video {
+
+            position: fixed;
+
+            top: 50%;
+
+            left: 50%;
+
+            min-width: 100%;
+
+            min-height: 100%;
+
+            width: auto;
+
+            height: auto;
+
+            transform: translate(-50%, -50%);
+
+            z-index: -2;
+
+            object-fit: cover;
+
+        }
+
+
+
+        /* Video Fallback Background */
+
+        .video-fallback {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+
+            z-index: -2;
+
+            animation: backgroundShift 10s ease-in-out infinite;
+
+        }
+
+
+
+        @keyframes backgroundShift {
+
+            0%, 100% { background-position: 0% 50%; }
+
+            50% { background-position: 100% 50%; }
+
+        }
+
+
+
+        /* Dark Overlay */
+
+        .overlay {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+
+            z-index: -1;
+
+        }
+
+
+
+        /* Game HUD Elements */
+
+        .game-hud {
+
+            position: fixed;
+
+            top: 20px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            z-index: 100;
+
+            display: flex;
+
+            gap: 30px;
+
+            pointer-events: none;
+
+        }
+
+
+
+        .hud-element {
+
+            background: rgba(0, 255, 255, 0.1);
+
+            border: 2px solid rgba(0, 255, 255, 0.5);
+
+            padding: 10px 20px;
+
+            border-radius: 20px;
+
+            color: #00ffff;
+
+            font-weight: 700;
+
+            font-size: 14px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+
+                        inset 0 0 20px rgba(0, 255, 255, 0.1);
+
+            animation: hudPulse 2s ease-in-out infinite;
+
+        }
+
+
+
+        @keyframes hudPulse {
+
+            0%, 100% { opacity: 0.8; }
+
+            50% { opacity: 1; }
+
+        }
+
+
+
+        /* Checkpoint Container */
+
+        .checkpoint-container {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 10;
+
+        }
+
+
+
+        /* Panel Styles */
+
+        .panel {
+
+            background: linear-gradient(135deg, rgba(15, 15, 30, 0.95), rgba(30, 30, 60, 0.85));
+
+            border: 3px solid;
+
+            border-image: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff) 1;
+
+            border-radius: 20px;
+
+            padding: 40px;
+
+            max-width: 600px;
+
+            width: 90%;
+
+            max-height: 80vh;
+
+            overflow-y: auto;
+
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.5),
+
+                        0 0 100px rgba(255, 0, 255, 0.3),
+
+                        inset 0 0 50px rgba(0, 255, 255, 0.1);
+
+            animation: panelEntry 0.5s ease-out;
+
+            display: none;
+
+            position: relative;
+
+        }
+
+
+
+        .panel.active {
+
+            display: block;
+
+        }
+
+
+
+        @keyframes panelEntry {
+
+            from {
+
+                opacity: 0;
+
+                transform: scale(0.8) translateY(50px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: scale(1) translateY(0);
+
+            }
+
+        }
+
+
+
+        /* Neon Glow Text */
+
+        .panel h1 {
+
+            font-family: 'Orbitron', monospace;
+
+            font-weight: 900;
+
+            font-size: 2.5em;
+
+            text-align: center;
+
+            margin-bottom: 20px;
+
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+
+            animation: glowText 2s ease-in-out infinite alternate;
+
+        }
+
+
+
+        @keyframes glowText {
+
+            from { filter: brightness(1); }
+
+            to { filter: brightness(1.3); }
+
+        }
+
+
+
+        .panel h2 {
+
+            font-family: 'Orbitron', monospace;
+
+            font-weight: 700;
+
+            font-size: 1.8em;
+
+            color: #00ffff;
+
+            margin: 20px 0 10px 0;
+
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+
+        }
+
+
+
+        .panel p {
+
+            color: #e0e0e0;
+
+            font-size: 1.1em;
+
+            line-height: 1.6;
+
+            margin: 10px 0;
+
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+
+        }
+
+
+
+        /* Continue Button */
+
+        .continue-btn {
+
+            display: block;
+
+            margin: 30px auto 0;
+
+            padding: 15px 40px;
+
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+
+            border: none;
+
+            border-radius: 50px;
+
+            color: white;
+
+            font-family: 'Orbitron', monospace;
+
+            font-weight: 700;
+
+            font-size: 1.2em;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.5),
+
+                        0 0 40px rgba(255, 0, 255, 0.3);
+
+            animation: buttonPulse 2s ease-in-out infinite;
+
+        }
+
+
+
+        @keyframes buttonPulse {
+
+            0%, 100% { transform: scale(1); }
+
+            50% { transform: scale(1.05); }
+
+        }
+
+
+
+        .continue-btn:hover {
+
+            transform: translateY(-3px) scale(1.1);
+
+            box-shadow: 0 6px 30px rgba(0, 255, 255, 0.7),
+
+                        0 0 60px rgba(255, 0, 255, 0.5);
+
+        }
+
+
+
+        /* Skills Grid */
+
+        .skills-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+
+            gap: 15px;
+
+            margin: 20px 0;
+
+        }
+
+
+
+        .skill-card {
+
+            background: rgba(0, 255, 255, 0.1);
+
+            border: 2px solid rgba(0, 255, 255, 0.5);
+
+            border-radius: 10px;
+
+            padding: 15px;
+
+            text-align: center;
+
+            color: #00ffff;
+
+            font-weight: 700;
+
+            transition: all 0.3s ease;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .skill-card:hover {
+
+            background: rgba(0, 255, 255, 0.2);
+
+            transform: translateY(-5px) scale(1.05);
+
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+
+        }
+
+
+
+        /* Project Cards */
+
+        .project-card {
+
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+
+            border: 2px solid rgba(0, 255, 255, 0.5);
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            margin: 15px 0;
+
+            transition: all 0.3s ease;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .project-card:hover {
+
+            transform: translateX(10px);
+
+            box-shadow: -5px 5px 30px rgba(0, 255, 255, 0.4),
+
+                        0 0 40px rgba(255, 0, 255, 0.2);
+
+            border-color: #ff00ff;
+
+        }
+
+
+
+        .project-card h3 {
+
+            color: #00ffff;
+
+            font-family: 'Orbitron', monospace;
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        /* Contact Links */
+
+        .contact-links {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            margin: 20px 0;
+
+            flex-wrap: wrap;
+
+        }
+
+
+
+        .contact-link {
+
+            padding: 10px 20px;
+
+            background: rgba(0, 255, 255, 0.1);
+
+            border: 2px solid rgba(0, 255, 255, 0.5);
+
+            border-radius: 25px;
+
+            color: #00ffff;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            transition: all 0.3s ease;
+
+            display: inline-block;
+
+        }
+
+
+
+        .contact-link:hover {
+
+            background: rgba(0, 255, 255, 0.3);
+
+            transform: scale(1.1);
+
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+
+        }
+
+
+
+        /* Progress Indicator */
+
+        .progress-bar {
+
+            position: fixed;
+
+            bottom: 30px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 300px;
+
+            height: 8px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            z-index: 100;
+
+        }
+
+
+
+        .progress-fill {
+
+            height: 100%;
+
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+
+            border-radius: 10px;
+
+            transition: width 0.5s ease;
+
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+
+        }
+
+
+
+        /* Scrollbar Styling */
+
+        .panel::-webkit-scrollbar {
+
+            width: 8px;
+
+        }
+
+
+
+        .panel::-webkit-scrollbar-track {
+
+            background: rgba(0, 255, 255, 0.1);
+
+            border-radius: 10px;
+
+        }
+
+
+
+        .panel::-webkit-scrollbar-thumb {
+
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+
+            border-radius: 10px;
+
+        }
+
+
+
+        /* Mobile Responsiveness */
+
+        @media (max-width: 768px) {
+
+            .panel h1 { font-size: 1.8em; }
+
+            .panel h2 { font-size: 1.4em; }
+
+            .panel { padding: 25px; }
+
+            .game-hud { flex-direction: column; gap: 10px; }
+
+            .hud-element { font-size: 12px; padding: 8px 15px; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Video Background -->
+
+    <video id="bg-video" autoplay muted loop playsinline>
+
+        <source src="game.mp4" type="video/mp4">
+
+        <!-- Fallback for browsers that don't support video -->
+
+        <div class="video-fallback"></div>
+
+    </video>
+
+
+
+    <!-- Dark Overlay -->
+
+    <div class="overlay"></div>
+
+
+
+    <!-- Game HUD -->
+
+    <div class="game-hud">
+
+        <div class="hud-element">Journey Progress</div>
+
+        <div class="hud-element" id="section-indicator">Welcome</div>
+
+    </div>
+
+
+
+    <!-- Progress Bar -->
+
+    <div class="progress-bar">
+
+        <div class="progress-fill" id="progress-fill" style="width: 16.66%"></div>
+
+    </div>
+
+
+
+    <!-- Checkpoint Container -->
+
+    <div class="checkpoint-container">
+
+       
+
+        <!-- Welcome Panel -->
+
+        <div class="panel active" id="welcome">
+
+            <h1>Welcome to Bhavya's Interactive Portfolio Journey</h1>
+
+            <p style="text-align: center; font-size: 1.3em; margin: 30px 0;">
+
+                Embark on an endless adventure through innovation, creativity, and technology.
+
+                Your journey through my portfolio begins now!
+
+            </p>
+
+            <p style="text-align: center; color: #00ffff;">
+
+                Click below to start your adventure...
+
+            </p>
+
+            <button class="continue-btn" onclick="nextSection()">Start Adventure</button>
+
+        </div>
+
+
+
+        <!-- About Me Panel -->
+
+        <div class="panel" id="about">
+
+            <h1>About Me</h1>
+
+            <h2>The Explorer</h2>
+
+            <p>
+
+                Hi! I'm Bhavya, a passionate technologist and innovator on a quest to build
+
+                revolutionary AI systems that shape the future. With a deep love for coding
+
+                and problem-solving, I transform complex challenges into elegant solutions.
+
+            </p>
+
+            <p>
+
+                <strong style="color: #00ffff;">Education:</strong> Currently pursuing my journey in Computer Science,
+
+                constantly learning and evolving with cutting-edge technologies.
+
+            </p>
+
+            <p>
+
+                <strong style="color: #ff00ff;">Interests:</strong> Artificial Intelligence, Machine Learning,
+
+                Web Development, Data Science, and creating immersive digital experiences.
+
+            </p>
+
+            <button class="continue-btn" onclick="nextSection()">Continue</button>
+
+        </div>
+
+
+
+        <!-- Skills Panel -->
+
+        <div class="panel" id="skills">
+
+            <h1>Skills Arsenal</h1>
+
+            <h2>Power-Ups Collected</h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">Python</div>
+
+                <div class="skill-card">JavaScript</div>
+
+                <div class="skill-card">HTML/CSS</div>
+
+                <div class="skill-card">React</div>
+
+                <div class="skill-card">Node.js</div>
+
+                <div class="skill-card">TensorFlow</div>
+
+                <div class="skill-card">Data Science</div>
+
+                <div class="skill-card">Machine Learning</div>
+
+                <div class="skill-card">AI/ML</div>
+
+                <div class="skill-card">SQL</div>
+
+                <div class="skill-card">Git</div>
+
+                <div class="skill-card">Cloud Computing</div>
+
+            </div>
+
+            <button class="continue-btn" onclick="nextSection()">Continue</button>
+
+        </div>
+
+
+
+        <!-- Projects Panel -->
+
+        <div class="panel" id="projects">
+
+            <h1>Epic Quests Completed</h1>
+
+            <h2>Featured Projects</h2>
+
+           
+
+            <div class="project-card">
+
+                <h3>AI-Powered Chatbot</h3>
+
+                <p>Developed an intelligent conversational AI using natural language processing to assist users with complex queries.</p>
+
+            </div>
+
+           
+
+            <div class="project-card">
+
+                <h3>Predictive Analytics Dashboard</h3>
+
+                <p>Created a real-time data visualization platform for business intelligence and predictive modeling.</p>
+
+            </div>
+
+           
+
+            <div class="project-card">
+
+                <h3>Computer Vision System</h3>
+
+                <p>Built an advanced image recognition system using deep learning for automated quality control.</p>
+
+            </div>
+
+           
+
+            <div class="project-card">
+
+                <h3>Web3 DApp</h3>
+
+                <p>Designed and deployed a decentralized application on blockchain for secure data transactions.</p>
+
+            </div>
+
+           
+
+            <button class="continue-btn" onclick="nextSection()">Continue</button>
+
+        </div>
+
+
+
+        <!-- Vision Panel -->
+
+        <div class="panel" id="vision">
+
+            <h1>The Ultimate Goal</h1>
+
+            <h2>My Vision</h2>
+
+            <p>
+
+                My mission is to pioneer the development of innovative AI systems that don't just solve problems,
+
+                but fundamentally transform how we interact with technology.
+
+            </p>
+
+            <p>
+
+                I envision a future where artificial intelligence seamlessly integrates with human creativity,
+
+                amplifying our capabilities and opening new frontiers of possibility. Through continuous learning
+
+                and relentless innovation, I'm committed to building systems that are not only intelligent but
+
+                also ethical, accessible, and empowering for all.
+
+            </p>
+
+            <p style="text-align: center; color: #ff00ff; font-size: 1.2em; margin-top: 30px;">
+
+                "The future belongs to those who code it into existence."
+
+            </p>
+
+            <button class="continue-btn" onclick="nextSection()">Continue</button>
+
+        </div>
+
+
+
+        <!-- Contact Panel -->
+
+        <div class="panel" id="contact">
+
+            <h1>Join the Adventure</h1>
+
+            <h2>Let's Connect!</h2>
+
+            <p style="text-align: center; font-size: 1.2em;">
+
+                Ready to embark on an epic collaboration? Let's build something extraordinary together!
+
+            </p>
+
+           
+
+            <div class="contact-links">
+
+                <a href="mailto:a.bhavya.sri.tech@gmail.com" class="contact-link">📧 Email</a>
+
+                <a href="https://github.com/ABhavySri" target="_blank" class="contact-link">💻 GitHub</a>
+
+                <a href="https://www.linkedin.com/in/bhavya-sri-341b133b5/" target="_blank" class="contact-link">🔗 LinkedIn</a>
+
+            </div>
+
+           
+
+            <p style="text-align: center; color: #00ffff; margin-top: 30px;">
+
+                The journey never ends... Let's create the future together!
+
+            </p>
+
+           
+
+            <button class="continue-btn" onclick="restartJourney()">Restart Journey</button>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        // Section management
+// Section management
+const sections = ['welcome', 'about', 'skills', 'projects', 'vision', 'contact'];
+const sectionNames = ['Welcome', 'About Me', 'Skills', 'Projects', 'Vision', 'Contact'];
+let currentSection = 0;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    const video = document.getElementById('bg-video');
+    video.addEventListener('error', function() {
+        document.querySelector('.video-fallback').style.display = 'block';
+    });
+});
+
+// Next section function WITH 3.5 SECOND DELAY
+function nextSection() {
+    if (currentSection < sections.length - 1) {
+        // 1. Hide current panel immediately
+        const currentPanel = document.getElementById(sections[currentSection]);
+        currentPanel.classList.remove('active');
+        
+        // 2. Play video (if it was paused)
+        const video = document.getElementById('bg-video');
+        if(video) video.play();
+
+        // 3. Move index forward
+        currentSection++;
+
+        // 4. WAIT 3.5 SECONDS (The "Driving/Running" time)
+        setTimeout(() => {
+            // 5. Show next panel after the motion completes
+            const nextPanel = document.getElementById(sections[currentSection]);
+            nextPanel.classList.add('active');
+            
+            // 6. Update HUD and Progress
+            updateProgress();
+            updateHUD();
+            
+            // Optional: Pause video at checkpoint if desired
+            // video.pause(); 
+        }, 1500); // 3500ms = 3.5 seconds
+    }
+}
+
+// Restart journey function (Also with delay)
+function restartJourney() {
+    document.getElementById(sections[currentSection]).classList.remove('active');
+    currentSection = 0;
+
+    setTimeout(() => {
+        document.getElementById(sections[currentSection]).classList.add('active');
+        updateProgress();
+        updateHUD();
+    }, 3500);
+}
+
+// Update progress bar
+function updateProgress() {
+    const progressPercent = ((currentSection + 1) / sections.length) * 100;
+    document.getElementById('progress-fill').style.width = progressPercent + '%';
+}
+
+// Update HUD
+function updateHUD() {
+    document.getElementById('section-indicator').textContent = sectionNames[currentSection];
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (currentSection < sections.length - 1) {
+            nextSection();
+        } else {
+            restartJourney();
+        }
+    }
+});
+
+// Parallax effect
+document.addEventListener('mousemove', function(e) {
+    const panels = document.querySelectorAll('.panel');
+    const x = (e.clientX / window.innerWidth - 0.5) * 10;
+    const y = (e.clientY / window.innerHeight - 0.5) * 10;
+    
+    panels.forEach(panel => {
+        if (panel.classList.contains('active')) {
+            panel.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+        }
+    });
+});
+
+// Particle system
+function createParticle() {
+    const particle = document.createElement('div');
+    particle.style.position = 'fixed';
+    particle.style.width = '4px';
+    particle.style.height = '4px';
+    particle.style.background = 'radial-gradient(circle, #00ffff, transparent)';
+    particle.style.borderRadius = '50%';
+    particle.style.pointerEvents = 'none';
+    particle.style.zIndex = '1000';
+    particle.style.left = Math.random() * window.innerWidth + 'px';
+    particle.style.top = window.innerHeight + 'px';
+    document.body.appendChild(particle);
+    
+    const duration = Math.random() * 1000 + 2000;
+    particle.animate([
+        { transform: 'translateY(0)', opacity: 1 },
+        { transform: `translateY(-${window.innerHeight + 100}px)`, opacity: 0 }
+    ], {
+        duration: duration,
+        easing: 'linear'
+    }).onfinish = () => particle.remove();
+}
+setInterval(createParticle, 500);
+
+    </script>
+
+</body>
+
+</html>
